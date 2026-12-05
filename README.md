@@ -1,4 +1,4 @@
-# <img width="1920" height="1080" alt="manage-banner-low" src="https://github.com/user-attachments/assets/c6597ec0-8c93-45d7-8a5c-da4a745bb850" />
+# <img alt="manage-banner-low" src="https://github.com/user-attachments/assets/c6597ec0-8c93-45d7-8a5c-da4a745bb850" />
 
 # manage - command-line task manager
 
