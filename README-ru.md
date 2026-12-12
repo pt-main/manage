@@ -1,3 +1,5 @@
+# <img alt="manage-banner-low" src="https://github.com/user-attachments/assets/c6597ec0-8c93-45d7-8a5c-da4a745bb850" />
+
 # manage - менеджер задач для командной строки
 
 ```bash
