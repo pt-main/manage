@@ -1,3 +1,5 @@
+# <img alt="manage-banner-low" src="https://github.com/user-attachments/assets/c6597ec0-8c93-45d7-8a5c-da4a745bb850" />
+
 # manage - command-line task manager
 
 ```bash
@@ -12,6 +14,8 @@ git clone https://github.com/pt-main/manage
 cd manage
 bash scripts/install.sh dev
 ```
+
+> installation requires installed `snap` or `go`
 
 **Manage** is a CLI tool for working with tasks organized in a hierarchical structure: themes (projects, areas) contain tasks. Each theme has a priority, tags, and a list of tasks; each task has a completion status, description, and timestamp. Additionally, named tables are supported for grouping themes. The tool is not tied to any specific domain and is suitable for any scenario: from personal affairs to work projects.
 
