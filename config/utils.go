@@ -18,6 +18,9 @@ func ConfigPath() string {
 	if envPath := os.Getenv("MANAGE_CONFIG"); envPath != "" {
 		return envPath
 	}
+	if realHome := os.Getenv("SNAP_REAL_HOME"); realHome != "" {
+		return filepath.Join(realHome, ConfigFile)
+	}
 	hd, err := os.UserHomeDir()
 	if err != nil {
 		panic("Can't find user home dir: " + err.Error())

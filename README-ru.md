@@ -2,13 +2,13 @@
 
 # manage - менеджер задач для командной строки
 
+Установка:
 ```bash
-# не будет работать с глобальным конфигом (эмулирует глобальный конфиг). хорошо для первой установки:
 curl -fsSL https://raw.githubusercontent.com/pt-main/manage/main/scripts/install.sh | bash
 ```
 
+Сборка из исходников:
 ```bash
-# лучший способ, хорошо как для обновления так и для первой установки, но собирает из исходников:
 cd Downloads/
 git clone https://github.com/pt-main/manage
 cd manage

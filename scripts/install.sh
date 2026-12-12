@@ -27,9 +27,11 @@ run_now() {
       sudo snap refresh "$SNAP_NAME" --amend
     else
       echo "📦 [online] Installing $SNAP_NAME from Snap Store..."
-      sudo snap install "$SNAP_NAME" --classic
+      sudo snap install "$SNAP_NAME"
     fi
     sudo snap alias "${SNAP_NAME}.${APP_NAME}" "$APP_NAME" || true
+
+    sudo snap connect manage-cli:removable-media || true
 
   elif command -v go &> /dev/null; then
     echo "🐹 [online] Installing/updating via go install @latest..."
@@ -57,8 +59,10 @@ run_dev() {
       exit 1
     fi
     echo "📦 [dev] Installing/updating from ./$SNAP_FILE..."
-    sudo snap install "./$SNAP_FILE" --dangerous --classic
+    sudo snap install "./$SNAP_FILE" --dangerous
     sudo snap alias "${SNAP_NAME}.${APP_NAME}" "$APP_NAME" || true
+
+    sudo snap connect manage-cli:removable-media || true
 
   elif command -v go &> /dev/null; then
     echo "🐹 [dev] Installing/updating from local source via go install..."
