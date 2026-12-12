@@ -28,8 +28,8 @@ func (ct *CodeTask) Type() TaskDataType { return CodeTaskT }
 
 func (ct *CodeTask) Render(colored bool) string {
 	res := fmt.Sprintf(
-		"[?BBK]CODE:[?BYW]TODO [?CN]f:[[?GN]%v:%v[?CN]][?RT]",
-		ct.File, ct.CodeLine,
+		"[?BBK]CODE:[?BYW]TODO [?CN][[?GN]%v[?CN]] [?CN]f:[[?GN]%v:%v[?CN]][?RT]",
+		ct.Id, ct.File, ct.CodeLine,
 	)
 	if colored {
 		res = color.Set(res)
@@ -82,7 +82,7 @@ func (ct *CodeTask) Do() error {
 			ct.File, ct.CodeLine,
 		)
 	}
-	lines[idx] = newLine
+	lines[idx] = "DONE:" + newLine
 
 	result := strings.Join(lines, "\n")
 	if crlf {

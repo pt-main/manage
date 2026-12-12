@@ -12,7 +12,7 @@ import (
 	"golang.org/x/term"
 )
 
-var Version = "Dev"
+var Version = "1.6.0"
 
 const docInit = `[?GN]Initialize[?RT] config file.
 
