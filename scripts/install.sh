@@ -24,18 +24,17 @@ run_now() {
   if command -v snap &> /dev/null; then
     if snap list "$SNAP_NAME" &> /dev/null; then
       echo "🔄 [online] Updating $SNAP_NAME via Snap Store..."
-      sudo snap refresh "$SNAP_NAME" --amend
+      sudo snap refresh "$SNAP_NAME" || sudo snap install "$SNAP_NAME" --channel=latest/stable
     else
       echo "📦 [online] Installing $SNAP_NAME from Snap Store..."
       sudo snap install "$SNAP_NAME"
     fi
     sudo snap alias "${SNAP_NAME}.${APP_NAME}" "$APP_NAME" || true
-
     sudo snap connect manage-cli:removable-media || true
 
   elif command -v go &> /dev/null; then
     echo "🐹 [online] Installing/updating via go install @latest..."
-    go install "${PKG_PATH}@latest"
+    GOPROXY=direct go install "${PKG_PATH}@latest"
     check_go_path
 
   else

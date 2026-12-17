@@ -54,12 +54,12 @@ func (ot *OneTask) Type() TaskDataType {
 }
 
 func (ot *OneTask) Render(colored bool) string {
-	status := "TODO"
+	status := "[?RD]TODO"
 	if ot.Done {
-		status = "DONE"
+		status = "[?GN]DONE"
 	}
 	res := fmt.Sprintf(
-		"[?BYW]%v [?CN][[?GN]%v[?CN]] [?BBK]([?GN]%v[?BBK])[?RT]:",
+		"%v [?CN][[?GN]%v[?CN]] [?BBK]([?GN]%v[?BBK])[?RT]:",
 		status, ot.Id, ot.CreatedAt,
 	)
 	if colored {

@@ -28,7 +28,7 @@ func (ct *CodeTask) Type() TaskDataType { return CodeTaskT }
 
 func (ct *CodeTask) Render(colored bool) string {
 	res := fmt.Sprintf(
-		"[?BBK]CODE:[?BYW]TODO [?CN][[?GN]%v[?CN]] [?CN]f:[[?GN]%v:%v[?CN]][?RT]",
+		"[?BBK]CODE:[?RD]TODO[?RT] [?CN][[?GN]%v[?CN]] [?CN]f:[[?GN]%v:%v[?CN]][?RT]",
 		ct.Id, ct.File, ct.CodeLine,
 	)
 	if colored {
